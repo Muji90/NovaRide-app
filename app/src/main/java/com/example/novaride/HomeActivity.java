@@ -1,3 +1,16 @@
+// ============================================================================
+// HomeActivity.java  -  RIDER HOME SCREEN
+// ----------------------------------------------------------------------------
+// First screen for RIDERS after login (drivers go to DriverActivity instead;
+// see UserRoles.openHome).
+// Shows: greeting, "Where are you going?", a decorative map
+// (GoogleLikeMapView), a sample nearby-drivers card, and buttons:
+//   Request Ride -> RideRequestActivity
+//   Activity     -> RideHistoryActivity (ride history)
+//   Profile      -> MediaActivity (photo, sound, video)
+// NOTE: The "nearby drivers" list here is static sample text for the
+// dashboard look; the REAL driver is assigned later through Firestore.
+// ============================================================================
 package com.example.novaride;
 
 import android.content.Intent;
@@ -17,9 +30,12 @@ public class HomeActivity extends AppCompatActivity {
         ScrollView scroll = NovaRideUI.scrollRoot(this, false);
         LinearLayout root = NovaRideUI.root(this, false);
 
+        // Read the greeting passed from UserRoles.openHome as an Intent extra.
+        // If it's missing (e.g. opened another way), use a default message.
         String welcome = getIntent().getStringExtra("WELCOME_MESSAGE");
         if (welcome == null) welcome = "Welcome to NovaRide!";
 
+        // Top row: a small avatar chip + the greeting text.
         LinearLayout top = NovaRideUI.row(this);
         TextView avatar = NovaRideUI.chip(this, "●");
         avatar.setTextColor(NovaRideUI.TEAL_DARK);
@@ -33,9 +49,12 @@ public class HomeActivity extends AppCompatActivity {
         title.setGravity(Gravity.LEFT);
         root.addView(title);
 
+        // Custom-drawn decorative map view (GoogleLikeMapView). false = not in
+        // "tracking" mode. It's drawn with Canvas, not the real Google Maps SDK.
         GoogleLikeMapView map = new GoogleLikeMapView(this, false);
         root.addView(map, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, NovaRideUI.dp(this, 430)));
 
+        // Card with sample nearby drivers + the main Request Ride button.
         LinearLayout card = NovaRideUI.card(this);
         card.addView(NovaRideUI.title(this, "Nearby NovaRide Drivers", 20));
         card.addView(NovaRideUI.sectionText(this,
@@ -46,6 +65,8 @@ public class HomeActivity extends AppCompatActivity {
         card.addView(requestRide);
         root.addView(card);
 
+        // Bottom navigation row: two buttons that share the width equally
+        // (layout weight 1 each, width 0).
         LinearLayout nav = NovaRideUI.row(this);
         Button history = NovaRideUI.secondaryButton(this, "Activity");
         Button profile = NovaRideUI.secondaryButton(this, "Profile");
@@ -56,6 +77,8 @@ public class HomeActivity extends AppCompatActivity {
         scroll.addView(root);
         setContentView(scroll);
 
+        // Navigation using explicit Intents. These do not finish() Home, so the
+        // rider can press Back to come back here.
         requestRide.setOnClickListener(v -> startActivity(new Intent(this, RideRequestActivity.class)));
         history.setOnClickListener(v -> startActivity(new Intent(this, RideHistoryActivity.class)));
         profile.setOnClickListener(v -> startActivity(new Intent(this, MediaActivity.class)));

@@ -1,3 +1,17 @@
+// ============================================================================
+// GoogleLikeMapView.java  -  CUSTOM-DRAWN DECORATIVE MAP (CANVAS)
+// ----------------------------------------------------------------------------
+// A custom View that DRAWS a map-looking picture (land, water, parks, roads,
+// labels, zoom buttons, car markers) using Canvas and Paint.
+// It is NOT the real Google Map. It's used on the rider Home screen as a
+// decorative preview. The REAL maps (MapActivity, DriverActivity) use the
+// Google Maps SDK (MapView + GoogleMap).
+// Q: "How did you make a custom view?" -> extend View and override onDraw();
+// Android calls onDraw whenever the view needs to be painted, and we draw
+// shapes with Canvas methods (drawRect, drawPath, drawLine, drawCircle...).
+// All positions are fractions of width/height (e.g. w * 0.5f) so the drawing
+// scales to any screen size.
+// ============================================================================
 package com.example.novaride;
 
 import android.content.Context;
@@ -10,9 +24,14 @@ import android.graphics.Typeface;
 import android.view.View;
 
 public class GoogleLikeMapView extends View {
+    // One reusable Paint (brush settings: colour, style, stroke width...).
+    // ANTI_ALIAS_FLAG smooths the edges.
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    // false = show nearby cars + user dot; true = show a trip route.
     private boolean showTripRoute;
 
+    // Constructor overloads: default is "no route".
     public GoogleLikeMapView(Context context) {
         this(context, false);
     }
@@ -22,11 +41,13 @@ public class GoogleLikeMapView extends View {
         this.showTripRoute = showTripRoute;
     }
 
+    // invalidate() tells Android to redraw the view (calls onDraw again).
     public void setShowTripRoute(boolean showTripRoute) {
         this.showTripRoute = showTripRoute;
         invalidate();
     }
 
+    // ===== onDraw: called by Android to paint the view =====
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
@@ -34,18 +55,22 @@ public class GoogleLikeMapView extends View {
         int h = getHeight();
         float r = NovaRideUI.dp(getContext(), 20);
 
+        // Clip to a rounded rectangle so the map has rounded corners.
+        // canvas.save() / restore() undo the clip afterwards.
         // Clip to rounded map card.
         Path clip = new Path();
         clip.addRoundRect(new RectF(0, 0, w, h), r, r, Path.Direction.CW);
         canvas.save();
         canvas.clipPath(clip);
 
+        // Draw the layers from bottom to top (like a painter).
         drawLandAndWater(canvas, w, h);
         drawParks(canvas, w, h);
         drawRoads(canvas, w, h);
         drawLabels(canvas, w, h);
         drawControls(canvas);
 
+        // Mode-dependent overlay.
         if (showTripRoute) {
             drawTripRoute(canvas, w, h);
         } else {
@@ -55,6 +80,7 @@ public class GoogleLikeMapView extends View {
 
         canvas.restore();
 
+        // Thin grey border around the rounded map.
         // Rounded border.
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(NovaRideUI.dp(getContext(), 1));
@@ -62,6 +88,8 @@ public class GoogleLikeMapView extends View {
         canvas.drawRoundRect(new RectF(0, 0, w, h), r, r, p);
     }
 
+    // Background land colour + a lake (filled Path with bezier curves) and a
+    // river (thick stroked Path).
     private void drawLandAndWater(Canvas c, int w, int h) {
         p.setStyle(Paint.Style.FILL);
         p.setColor(Color.rgb(239, 243, 240));
@@ -89,6 +117,7 @@ public class GoogleLikeMapView extends View {
         p.setStyle(Paint.Style.FILL);
     }
 
+    // Green rounded rectangles = parks.
     private void drawParks(Canvas c, int w, int h) {
         p.setStyle(Paint.Style.FILL);
         p.setColor(Color.rgb(203, 232, 197));
@@ -97,6 +126,8 @@ public class GoogleLikeMapView extends View {
         c.drawRoundRect(new RectF(w * 0.63f, h * 0.40f, w * 0.92f, h * 0.56f), 24, 24, p);
     }
 
+    // White street grid lines, then thick yellow/red "major roads", then grey
+    // secondary roads on top.
     private void drawRoads(Canvas c, int w, int h) {
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeCap(Paint.Cap.ROUND);
@@ -130,6 +161,7 @@ public class GoogleLikeMapView extends View {
         c.drawLine(w * 0.02f, h * 0.60f, w * 0.82f, h * 0.52f, p);
     }
 
+    // Fake place-name labels drawn as text.
     private void drawLabels(Canvas c, int w, int h) {
         p.setStyle(Paint.Style.FILL);
         p.setTypeface(Typeface.DEFAULT_BOLD);
@@ -146,6 +178,7 @@ public class GoogleLikeMapView extends View {
         c.drawText("University Ave", w * 0.42f, h * 0.68f, p);
     }
 
+    // Fake zoom +/- buttons in the top-left corner (just drawn, not clickable).
     private void drawControls(Canvas c) {
         int left = NovaRideUI.dp(getContext(), 12);
         int top = NovaRideUI.dp(getContext(), 12);
@@ -168,12 +201,14 @@ public class GoogleLikeMapView extends View {
         p.setTextAlign(Paint.Align.LEFT);
     }
 
+    // Three fake nearby-car markers.
     private void drawNearbyDrivers(Canvas c, int w, int h) {
         drawCarMarker(c, w * 0.26f, h * 0.32f);
         drawCarMarker(c, w * 0.71f, h * 0.22f);
         drawCarMarker(c, w * 0.82f, h * 0.62f);
     }
 
+    // "You are here" dot: transparent teal halo + teal dot + white centre.
     private void drawUserDot(Canvas c, int w, int h) {
         p.setStyle(Paint.Style.FILL);
         p.setColor(Color.argb(70, 0, 184, 169));
@@ -184,6 +219,8 @@ public class GoogleLikeMapView extends View {
         c.drawCircle(w * 0.50f, h * 0.52f, NovaRideUI.dp(getContext(), 3), p);
     }
 
+    // Sample route: white outline then teal line on top, with pickup (red),
+    // destination (blue) and car markers.
     private void drawTripRoute(Canvas c, int w, int h) {
         Path route = new Path();
         route.moveTo(w * 0.25f, h * 0.72f);
@@ -203,6 +240,7 @@ public class GoogleLikeMapView extends View {
         drawCarMarker(c, w * 0.56f, h * 0.42f);
     }
 
+    // Car marker: white circle + teal circle + small car-shaped symbol.
     private void drawCarMarker(Canvas c, float x, float y) {
         p.setStyle(Paint.Style.FILL);
         p.setColor(Color.WHITE);
@@ -216,6 +254,7 @@ public class GoogleLikeMapView extends View {
         p.setTextAlign(Paint.Align.LEFT);
     }
 
+    // Red pickup marker.
     private void drawPickupMarker(Canvas c, float x, float y) {
         p.setStyle(Paint.Style.FILL);
         p.setColor(Color.WHITE);
@@ -224,6 +263,7 @@ public class GoogleLikeMapView extends View {
         c.drawCircle(x, y, NovaRideUI.dp(getContext(), 10), p);
     }
 
+    // Blue destination marker.
     private void drawDestinationMarker(Canvas c, float x, float y) {
         p.setStyle(Paint.Style.FILL);
         p.setColor(Color.WHITE);
