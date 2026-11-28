@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "613906641107",
+    "project_id": "novaride-1b806",
+    "storage_bucket": "novaride-1b806.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:613906641107:android:8d45d186c20b17269f6426",
+        "android_client_info": {
+          "package_name": "com.example.novaride"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZSVqj21ZNjQl9b1JojcSWpdyoMO9pBoc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

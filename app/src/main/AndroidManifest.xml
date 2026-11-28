@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:label="NovaRide"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NovaRide">
+
+        <!-- Google Maps API Key -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyBTy6VlSJe6e8vaKl5fohmBIh4skpBMQVo" />
+
+        <activity android:name=".MainActivity" />
+        <activity android:name=".SplashActivity" />
+        <activity android:name=".HomeActivity" />
+        <activity android:name=".MapActivity" />
+        <activity android:name=".MediaActivity" />
+        <activity android:name=".DriverActivity" />
+        <activity android:name=".WaitingActivity" />
+        <activity android:name=".TripCompleteActivity" />
+        <activity android:name=".DriverProfileActivity" />
+        <activity android:name=".RideHistoryActivity" />
+        <activity android:name=".RideRequestActivity" />
+        <activity android:name=".SignUpActivity" />
+        <activity android:name=".LoginActivity" />
+
+        <activity
+            android:name=".WelcomeActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category
+                    android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>
