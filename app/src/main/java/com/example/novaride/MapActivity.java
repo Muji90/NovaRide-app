@@ -1,25 +1,3 @@
-// ============================================================================
-// MapActivity.java  -  RIDER LIVE TRIP TRACKING (GOOGLE MAP + SENSOR + SOS)
-// ----------------------------------------------------------------------------
-// Opened by WaitingActivity when the driver accepts. It:
-//  1) Shows a REAL Google Map (MapView) with the car marker, pickup (red),
-//     destination (green) and a route line (Polyline).
-//  2) LISTENS to rideRequests/{rideDocId}. Every time the driver's phone
-//     writes driverLat/driverLng (once per second), applyRideUpdate() runs
-//     and animateCarTo() SLIDES the car there with a 950 ms ValueAnimator,
-//     so the car looks like it moves smoothly instead of jumping.
-//  3) Updates the status/ETA text and plays the chime on Driver Arrived and
-//     Arrived at Destination.
-//  4) Loads the driver's real name, photo, car photo and plate from
-//     users/{driverUid}.
-//  5) On "Completed" opens TripCompleteActivity (rating screen).
-//  6) SENSOR: ShakeDetector (accelerometer) -> SOS dialog (Call 911 opens the
-//     dialer, Share Trip, I'm OK) and saves sosTriggered in Firestore.
-// Q: "Why is the animation 950 ms?" -> just under the 1 s update interval,
-//    so each slide finishes right before the next position arrives.
-// Q: "Does SOS call emergency services?" -> No, it only opens the dialer
-//    with 911 and records a flag; it's a prototype safety feature.
-// ============================================================================
 package com.example.novaride;
 
 import android.animation.ValueAnimator;

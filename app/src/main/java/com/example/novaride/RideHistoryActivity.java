@@ -1,14 +1,3 @@
-// ============================================================================
-// RideHistoryActivity.java  -  RIDER "ACTIVITY" (RIDE HISTORY) SCREEN
-// ----------------------------------------------------------------------------
-// Loads all of the logged-in rider's rides from Firestore (rideRequests where
-// riderUid == my UID) and shows each as a card with pickup, destination,
-// driver, ETA, vehicle, plate, time and status.
-// - Rides that are still open get a "Cancel Ride" button.
-// - Completed rides get a quick "Rate Ride 5 Stars" button.
-// Q: "How is ride history loaded?" -> a Firestore QUERY with whereEqualTo
-// on riderUid, using get() (one-time read, not a live listener).
-// ============================================================================
 package com.example.novaride;
 
 import android.os.Bundle;

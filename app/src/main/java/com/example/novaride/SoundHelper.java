@@ -1,14 +1,3 @@
-// ============================================================================
-// SoundHelper.java  -  AUDIO (MULTIMEDIA REQUIREMENT)
-// ----------------------------------------------------------------------------
-// Plays the "arrival chime" when the driver arrives / the trip ends.
-// - Main path: MediaPlayer plays res/raw/arrival_chime (an mp3 we add).
-// - Fallback: if the file is missing, ToneGenerator plays a system beep so the
-//   app never crashes.
-// Used by MapActivity (rider side) and MediaActivity (test button).
-// Q: "How do you play audio?" -> MediaPlayer.create + start, released on
-// completion. Q: "What if the file is missing?" -> ToneGenerator fallback.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Context;

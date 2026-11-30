@@ -1,15 +1,3 @@
-// ============================================================================
-// PhotoUtils.java  -  PHOTO HELPER (CAMERA / GALLERY IMAGES)
-// ----------------------------------------------------------------------------
-// Converts photos so they can be saved in Firestore as TEXT (Base64).
-// Why? Firebase Storage needs the paid Blaze plan, so instead we:
-//   1) shrink the photo (scaleDown)  2) compress to JPEG
-//   3) encode the bytes as a Base64 string  4) save the string in Firestore.
-// Sizes used in the app: driver profile 320 px, car 640 px, licence 1024 px.
-// Firestore documents are limited to 1 MB, which is why we shrink first.
-// Q: "Where are the driver photos stored?" -> As Base64 strings in Firestore
-// (users/{uid}: driverPhoto, carPhoto; driverVerification/{uid}: licence).
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Context;

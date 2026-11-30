@@ -1,13 +1,3 @@
-// ============================================================================
-// SplashActivity.java  -  SPLASH / LOADING SCREEN
-// ----------------------------------------------------------------------------
-// Shows the NovaRide logo, slogan and a progress bar for 1.6 seconds, then
-// opens LoginActivity automatically.
-// NOTE: The UI is built in Java code (not XML) using our helper class
-// NovaRideUI, so every screen shares the same colours, fonts and spacing.
-// Q: "Why no XML layouts?" -> NovaRideUI builds views programmatically so
-// styling is consistent and changed in one place.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Intent;

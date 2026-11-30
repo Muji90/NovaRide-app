@@ -1,18 +1,3 @@
-// ============================================================================
-// UserRoles.java  -  RIDER / DRIVER ROLE HELPER
-// ----------------------------------------------------------------------------
-// Two jobs:
-// 1) save()     -> writes the user's profile + role into Firestore
-//                  users/{uid}  (called at sign-up and as a fallback at login)
-// 2) openHome() -> sends the user to the right first screen based on role:
-//                  driver -> DriverActivity (Driver Console)
-//                  rider  -> HomeActivity
-// Q: "How does the app know if someone is a rider or driver?"
-// -> The role is a field in Firestore users/{uid}. Firebase Auth only stores
-//    email/password; the ROLE lives in Firestore.
-// IMPORTANT: the role only chooses the screen (navigation). Security is
-// enforced by Firestore rules, not by this class ("role != authorization").
-// ============================================================================
 package com.example.novaride;
 
 import android.app.Activity;

@@ -1,15 +1,3 @@
-// ============================================================================
-// RideDatabaseHelper.java  -  LOCAL SQLITE DATABASE (DATABASE REQUIREMENT)
-// ----------------------------------------------------------------------------
-// Stores a LOCAL copy of the rider's rides on the phone in
-// "novaride_rides.db", table "rides".
-// Why SQLite AND Firestore?
-// - SQLite = local, works offline, quick ride history on this device.
-// - Firestore = cloud, SHARED between rider and driver phones in real time.
-// They are linked by "localRideId" (the SQLite id saved in the Firestore doc).
-// Q: "What does onUpgrade do?" -> when DATABASE_VERSION goes up it adds the
-// new columns with ALTER TABLE instead of deleting the user's data.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.ContentValues;

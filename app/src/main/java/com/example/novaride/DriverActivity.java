@@ -1,26 +1,3 @@
-// ============================================================================
-// DriverActivity.java  -  DRIVER CONSOLE (THE DRIVER'S MAIN SCREEN)
-// ----------------------------------------------------------------------------
-// This is the DRIVER side of the two-phone demo. It:
-//  1) LISTENS for new ride requests (status "Pending Driver Acceptance") with
-//     a Firestore snapshot listener -> shows a request card + beep.
-//  2) ACCEPT -> updates the same ride document with status "Accepted by
-//     Driver", driverUid, driverName, vehicle, plate, position, ETA.
-//  3) SIMULATES driving: every 1 second (TICK_MS) the car moves one step
-//     toward the pickup (25 steps) and later the destination (30 steps) using
-//     RideUtils.interpolate, and writes driverLat/driverLng to Firestore.
-//     The rider's MapActivity listens and animates the car on their phone.
-//  4) Status changes: Driver Arrived -> Trip in Progress -> Arrived at
-//     Destination -> Completed.
-//  5) Watches for "Cancelled by Rider" and resets if the rider cancels.
-// Shows a REAL Google Map (MapView) with the car, pickup, destination and a
-// route line (Polyline).
-// Q: "How does the driver get requests?" -> a LISTENER (not polling):
-//    whereEqualTo("status","Pending Driver Acceptance").limit(1)
-// Q: "Is the movement real GPS?" -> No, simulated; see driveTo().
-// Q: "Limitation?" -> two drivers could accept the same ride at once; a
-//    Firestore TRANSACTION would make acceptance atomic.
-// ============================================================================
 package com.example.novaride;
 
 import android.annotation.SuppressLint;

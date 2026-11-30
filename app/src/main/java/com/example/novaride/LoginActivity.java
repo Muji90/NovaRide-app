@@ -1,15 +1,3 @@
-// ============================================================================
-// LoginActivity.java  -  LOGIN SCREEN (FIREBASE AUTHENTICATION)
-// ----------------------------------------------------------------------------
-// Flow:  email + password  ->  Firebase Auth signInWithEmailAndPassword
-//        -> success gives us the user's UID
-//        -> read Firestore users/{uid} to get the ROLE and NAME
-//        -> UserRoles.openHome sends driver -> DriverActivity, rider -> Home
-// Q: "Walk me through login." -> exactly the flow above.
-// Q: "Is login synchronous?" -> No. Firebase calls are ASYNCHRONOUS: they
-//    return a Task and we react in addOnCompleteListener when it finishes,
-//    so the UI thread is never blocked.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Intent;

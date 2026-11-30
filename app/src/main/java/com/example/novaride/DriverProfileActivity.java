@@ -1,17 +1,3 @@
-// ============================================================================
-// DriverProfileActivity.java  -  DRIVER PROFILE (EDIT NAME, CAR, PHOTOS)
-// ----------------------------------------------------------------------------
-// Opened from the Driver Console. The driver can change:
-//   - profile photo  (camera OR gallery)  -> saved as Base64, 320 px
-//   - car photo      (camera OR gallery)  -> saved as Base64, 640 px
-//   - full name, vehicle (make/model/colour), licence plate
-// Everything is saved to Firestore users/{uid} with set(..., merge).
-// Riders see these details (name, photo, car, plate) after the driver
-// accepts their ride.
-// Q: "How do you pick a photo from the gallery without storage permission?"
-// -> ActivityResultContracts.GetContent opens the system picker and returns
-// a Uri; we decode it with PhotoUtils.loadFromUri.
-// ============================================================================
 package com.example.novaride;
 
 import android.app.AlertDialog;

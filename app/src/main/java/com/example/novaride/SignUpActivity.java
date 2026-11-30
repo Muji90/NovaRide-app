@@ -1,24 +1,3 @@
-// ============================================================================
-// SignUpActivity.java  -  CREATE ACCOUNT (RIDER OR DRIVER)
-// ----------------------------------------------------------------------------
-// Flow:
-//  1) User fills name, email, password, confirm password and picks a role
-//     with a RadioGroup (Rider / Driver).
-//  2) Choosing "Driver" shows the driver section: vehicle, plate, optional
-//     profile photo, REQUIRED car photo, REQUIRED licence photo.
-//  3) Validation: required fields, passwords match, password rule
-//     (8+ chars, 1 uppercase, 1 number), and for drivers validDriverDetails().
-//  4) Firebase Auth createUserWithEmailAndPassword -> new UID.
-//  5) Firestore writes:
-//       users/{uid}               name, email, role (+ vehicle, plate, photos)
-//       driverVerification/{uid}  licence photo, status "Pending review"
-//                                 (separate PRIVATE collection, owner-only rule)
-//  6) UserRoles.openHome -> Driver Console or rider Home.
-// Q: "Can a driver sign up without a licence?" -> No, validDriverDetails()
-//    blocks registration until car + licence photos are added.
-// Q: "Why is the licence in a different collection?" -> so riders, who can
-//    read users/{uid} to see the driver's car/photo, can NEVER read it.
-// ============================================================================
 package com.example.novaride;
 
 import android.app.AlertDialog;

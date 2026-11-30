@@ -1,9 +1,3 @@
-// ============================================================================
-// WelcomeActivity.java  -  WELCOME SCREEN
-// ----------------------------------------------------------------------------
-// First screen a logged-out user sees after logout: logo + two buttons
-// ("Login" and "Create Account"). Pure navigation, no Firebase work here.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Intent;

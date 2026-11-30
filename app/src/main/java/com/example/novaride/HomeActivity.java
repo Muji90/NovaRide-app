@@ -1,16 +1,3 @@
-// ============================================================================
-// HomeActivity.java  -  RIDER HOME SCREEN
-// ----------------------------------------------------------------------------
-// First screen for RIDERS after login (drivers go to DriverActivity instead;
-// see UserRoles.openHome).
-// Shows: greeting, "Where are you going?", a decorative map
-// (GoogleLikeMapView), a sample nearby-drivers card, and buttons:
-//   Request Ride -> RideRequestActivity
-//   Activity     -> RideHistoryActivity (ride history)
-//   Profile      -> MediaActivity (photo, sound, video)
-// NOTE: The "nearby drivers" list here is static sample text for the
-// dashboard look; the REAL driver is assigned later through Firestore.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Intent;

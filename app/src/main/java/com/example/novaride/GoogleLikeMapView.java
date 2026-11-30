@@ -1,17 +1,3 @@
-// ============================================================================
-// GoogleLikeMapView.java  -  CUSTOM-DRAWN DECORATIVE MAP (CANVAS)
-// ----------------------------------------------------------------------------
-// A custom View that DRAWS a map-looking picture (land, water, parks, roads,
-// labels, zoom buttons, car markers) using Canvas and Paint.
-// It is NOT the real Google Map. It's used on the rider Home screen as a
-// decorative preview. The REAL maps (MapActivity, DriverActivity) use the
-// Google Maps SDK (MapView + GoogleMap).
-// Q: "How did you make a custom view?" -> extend View and override onDraw();
-// Android calls onDraw whenever the view needs to be painted, and we draw
-// shapes with Canvas methods (drawRect, drawPath, drawLine, drawCircle...).
-// All positions are fractions of width/height (e.g. w * 0.5f) so the drawing
-// scales to any screen size.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Context;

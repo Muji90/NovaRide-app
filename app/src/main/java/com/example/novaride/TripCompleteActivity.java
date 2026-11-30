@@ -1,13 +1,3 @@
-// ============================================================================
-// TripCompleteActivity.java  -  "TRIP FINISHED" + RATING SCREEN (RIDER)
-// ----------------------------------------------------------------------------
-// Opened by MapActivity when the ride status becomes "Completed".
-// Shows a trip summary, the driver's photo, 5 tappable stars and an optional
-// comment. "Submit Rating" UPDATES the same Firestore ride document with:
-//    rating (1-5), ratingComment, ratedAtMillis
-// Then returns to HomeActivity.
-// Q: "Where is the rating saved?" -> in rideRequests/{docId} via update().
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Intent;

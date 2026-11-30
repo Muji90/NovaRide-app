@@ -1,18 +1,3 @@
-// ============================================================================
-// NovaRideUI.java  -  SHARED UI TOOLKIT (OUR "DESIGN SYSTEM" IN CODE)
-// ----------------------------------------------------------------------------
-// Every screen in NovaRide is built in Java instead of XML layouts.
-// This class has static "factory" methods that create already-styled views:
-//   root(), scrollRoot(), card(), darkCard(), row()        -> containers
-//   title(), subtitle(), sectionText(), mutedText(), chip() -> text
-//   input(), darkInput()                                     -> text fields
-//   primaryButton(), secondaryButton()                       -> buttons
-//   dp()                                                     -> dp -> pixels
-// Q: "Why build the UI in Java?" -> one place controls colours, corner
-// radius, padding and fonts, so every screen looks consistent, and changing
-// a style here changes it everywhere.
-// Rounded corners/borders are made with GradientDrawable (a shape in code).
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Context;

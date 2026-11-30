@@ -1,18 +1,3 @@
-// ============================================================================
-// RideRequestActivity.java  -  RIDER REQUESTS A RIDE (PLACES + SQLITE + FIRESTORE)
-// ----------------------------------------------------------------------------
-// 1) Rider taps Pickup / Destination -> Google Places AUTOCOMPLETE overlay
-//    opens -> returns a real address + latitude/longitude.
-// 2) Rider taps "Request Ride" -> saveRideToSQLiteAndFirestore():
-//      a) INSERT into local SQLite (gets localId)
-//      b) .add() a new document to Firestore "rideRequests" with
-//         status = "Pending Driver Acceptance"  (Firestore makes the doc ID)
-//      c) on success open WaitingActivity with RIDE_DOC_ID = that new ID
-// 3) The driver's console is listening for pending rides and sees it.
-// Q: "What creates the Firestore ride document?" -> .add(ride) in
-//    saveRideToSQLiteAndFirestore(); Firestore auto-generates the ID.
-// Q: "How do you get coordinates?" -> Place.Field.LAT_LNG from Places.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Intent;

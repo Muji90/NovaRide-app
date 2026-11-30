@@ -1,15 +1,3 @@
-// ============================================================================
-// WaitingActivity.java  -  RIDER "FINDING YOUR DRIVER" SCREEN
-// ----------------------------------------------------------------------------
-// Opened by RideRequestActivity right after the ride document is created.
-// It receives the Firestore document ID (RIDE_DOC_ID) and LISTENS to that one
-// document with a real-time snapshot listener.
-// When the driver accepts (status changes from "Pending Driver Acceptance"),
-// it plays the chime and opens MapActivity (live tracking).
-// Rider can also cancel here -> status becomes "Cancelled by Rider".
-// Q: "How does the rider know the driver accepted?" -> addSnapshotListener on
-// rideRequests/{docId}; Firestore pushes every change to this phone.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Intent;

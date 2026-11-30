@@ -1,16 +1,3 @@
-// ============================================================================
-// RideUtils.java  -  RIDE MATH + MAP DRAWING HELPERS
-// ----------------------------------------------------------------------------
-// Shared static helper methods used by DriverActivity and MapActivity:
-// - distanceKm()   Haversine formula: distance between two GPS points
-// - etaMinutes()   ETA from distance at an assumed 45 km/h average speed
-// - driverStart()  fake starting point for the simulated driver
-// - interpolate()  point a fraction of the way between two points (animation
-//                  and simulation steps)
-// - carIcon()      car marker image for Google Maps
-// - avatarFor()    driver avatar: real photo (Base64) or first-letter circle
-// Q: "How do you calculate distance / ETA?" -> Haversine + 45 km/h.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Context;

@@ -1,14 +1,3 @@
-// ============================================================================
-// MainActivity.java  -  APP ENTRY POINT
-// ----------------------------------------------------------------------------
-// This is the LAUNCHER activity declared in AndroidManifest.xml (the one with
-// the MAIN / LAUNCHER intent-filter). Android starts this class first when the
-// user taps the NovaRide icon.
-// It does no work of its own: it immediately forwards to SplashActivity and
-// closes itself.
-// Q: "What runs first when the app opens?"  -> MainActivity -> SplashActivity
-// -> LoginActivity.
-// ============================================================================
 package com.example.novaride;
 
 import android.content.Intent;

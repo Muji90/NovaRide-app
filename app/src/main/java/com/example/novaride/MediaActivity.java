@@ -1,18 +1,3 @@
-// ============================================================================
-// MediaActivity.java  -  RIDER PROFILE + MULTIMEDIA SCREEN
-// ----------------------------------------------------------------------------
-// Covers the CAMERA, AUDIO and VIDEO requirements on the rider side:
-// - CAMERA: "Take Profile Photo" uses ActivityResultContracts.TakePicturePreview
-//           and saves the picture LOCALLY as files/profile_photo.png.
-// - AUDIO:  "Play Ride Arrival Alert" -> SoundHelper (MediaPlayer).
-// - VIDEO:  VideoView + MediaController plays res/raw/novaride_intro.mp4.
-// - LOGOUT: FirebaseAuth.signOut() and clear the back stack.
-// Q: "Why no CAMERA permission?" -> TakePicturePreview asks the phone's own
-// camera app to take the picture, so our app never touches the camera
-// hardware directly.
-// Q: "Where is the rider photo stored?" -> internal storage (getFilesDir()),
-// private to the app. (Driver photos are Base64 in Firestore instead.)
-// ============================================================================
 package com.example.novaride;
 
 import android.content.ActivityNotFoundException;

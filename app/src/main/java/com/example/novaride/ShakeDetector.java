@@ -1,13 +1,3 @@
-// ============================================================================
-// ShakeDetector.java  -  SENSOR REQUIREMENT (ACCELEROMETER -> SOS)
-// ----------------------------------------------------------------------------
-// Listens to the phone's accelerometer. When the total force is above 2.5 g
-// it calls onShake(), which MapActivity uses to open the SOS dialog.
-// Lifecycle: MapActivity calls start() in onResume() and stop() in onPause()
-// so the sensor is OFF when the screen isn't visible (saves battery).
-// Q: "How does shake-to-SOS work?" -> read x,y,z, convert to g, compute
-// magnitude sqrt(x^2+y^2+z^2), compare with 2.5 g, 1.5 s cooldown.
-// ============================================================================
 package com.example.novaride;
 
 import android.hardware.Sensor;
